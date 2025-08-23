@@ -1,0 +1,383 @@
+/* styles.css */
+/* This file contains the CSS styles that define the visual appearance of the chatbot interface. */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ff8c37 0%, #ff5e62 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    height: 80vh;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+.chat-header {
+    background: linear-gradient(135deg, #ff8c37 0%, #ff5e62 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-content i {
+    font-size: 28px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.header-content h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.chat-box::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+}
+
+.message {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message-content {
+    max-width: 80%;
+    padding: 12px 18px;
+    border-radius: 18px;
+    margin: 5px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    font-weight: 500;
+}
+
+.bot-message .message-content {
+    background: rgba(255, 255, 255, 0.95);
+    align-self: flex-start;
+    border-bottom-left-radius: 5px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.user-message .message-content {
+    background: linear-gradient(135deg, #ff8c37 0%, #ff5e62 100%);
+    color: white;
+    border-bottom-right-radius: 5px;
+    font-weight: 600;
+}
+
+.chat-input {
+    padding: 20px;
+    display: flex;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 0 0 20px 20px;
+}
+
+input {
+    flex: 1;
+    padding: 12px 20px;
+    border: 2px solid rgba(255, 140, 55, 0.2);
+    border-radius: 25px;
+    outline: none;
+    font-size: 16px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    border-color: #ff8c37;
+    box-shadow: 0 0 0 3px rgba(255, 140, 55, 0.2);
+}
+
+button {
+    background: linear-gradient(135deg, #ff8c37 0%, #ff5e62 100%);
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+button i {
+    font-size: 18px;
+}
+
+/* Styles for buttons that users click to make selections */
+.option-button {
+    /* Background color, padding, border, and hover effects */
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 140, 55, 0.3);
+    border-radius: 15px;
+    padding: 12px 20px;
+    font-size: 14px;
+    color: #ff8c37;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-width: 150px;
+    max-width: 200px;
+    text-align: center;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+/* Special styling for doctor selection buttons */
+.option-button[data-type="doctor"] {
+    border-radius: 20px;
+    padding: 15px 25px;
+    font-size: 16px;
+    min-width: 250px;
+    max-width: 400px;
+    margin: 5px;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+}
+
+.option-button:hover {
+    background: linear-gradient(135deg, #ff8c37 0%, #ff5e62 100%);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Styles for the container that holds multiple options */
+.options-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    justify-content: center;
+}
+
+/* Special styling for doctor options container */
+.options-container[data-type="doctor-list"] {
+    gap: 15px;
+    padding: 20px;
+    width: 100%;
+}
+
+/* Google Calendar button style */
+.google-calendar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #fff;
+    color: #444;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 10px auto;
+    width: fit-content;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.google-calendar-button i {
+    color: #4285f4;
+    font-size: 18px;
+}
+
+.google-calendar-button:hover {
+    background: #f8f8f8;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+        height: 85vh;
+        border-radius: 15px;
+        margin-bottom: 20px;
+    }
+
+    .chat-header {
+        padding: 15px;
+        border-radius: 15px 15px 0 0;
+    }
+
+    .header-content {
+        gap: 10px;
+    }
+
+    .header-content i {
+        font-size: 24px;
+    }
+
+    .header-content h1 {
+        font-size: 18px;
+    }
+
+    .chat-box {
+        padding: 15px;
+        margin-bottom: 30px;
+        height: calc(100% - 120px);
+    }
+
+    .message-content {
+        max-width: 85%;
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+    .chat-input {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    input {
+        font-size: 14px;
+        padding: 10px 15px;
+    }
+
+    button {
+        width: 40px;
+        height: 40px;
+    }
+
+    button i {
+        font-size: 16px;
+    }
+
+    .option-button {
+        min-width: 120px;
+        font-size: 13px;
+        padding: 10px 15px;
+        flex: 1 1 calc(50% - 10px);
+    }
+
+    .options-container {
+        gap: 8px;
+        padding: 10px;
+    }
+}
+
+@media (max-width: 375px) {
+    .container {
+        width: 98%;
+        height: 95vh;
+        border-radius: 10px;
+    }
+
+    .chat-header {
+        padding: 12px;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .header-content i {
+        font-size: 20px;
+    }
+
+    .header-content h1 {
+        font-size: 16px;
+    }
+
+    .chat-box {
+        padding: 10px;
+    }
+
+    .message-content {
+        max-width: 90%;
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .chat-input {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    input {
+        font-size: 13px;
+        padding: 8px 12px;
+    }
+
+    button {
+        width: 35px;
+        height: 35px;
+    }
+
+    button i {
+        font-size: 14px;
+    }
+
+    .option-button {
+        min-width: 100px;
+        font-size: 12px;
+        padding: 8px 12px;
+        flex: 1 1 100%;
+    }
+
+    .options-container {
+        gap: 6px;
+        padding: 8px;
+    }
+}

@@ -20,8 +20,6 @@ Python (v3.7 or higher)
 
 npm (Node Package Manager)**
 
-Installation Clone the Repository:
-
 cd chatbot
 
 Install Dependencies:
